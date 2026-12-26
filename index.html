@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inked Touch · Tinta que muerde</title>
+  <meta name="description" content="Inked Touch, estudio de tatuaje oscuro. Marca ficticia: sitio de demostración por Brilla Studio.">
+  <meta name="theme-color" content="#0C0A0C">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <canvas class="humo humo--fondo" aria-hidden="true"></canvas>
+
+  <header class="barra">
+    <a class="barra__marca" href="#portada" aria-label="Inked Touch, ir al inicio">
+      <img class="barra__logo" src="/brand/horizontal.svg" alt="" width="754" height="168">
+      <img class="barra__simbolo" src="/brand/simbolo.svg" alt="" width="398" height="565">
+    </a>
+    <button class="barra__menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#estilos">Estilos</a>
+      <a href="#prueba">Pruébelo</a>
+      <a href="#galeria">Galería</a>
+      <a class="nav__cita" href="#cita">Agendar</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. PORTADA -->
+    <section id="portada" class="portada" data-humo="0.75,0.3">
+      <h1 class="solo-lector">Inked Touch, estudio de tatuaje</h1>
+      <svg class="aguja" viewBox="0 0 20 200" aria-hidden="true">
+        <path d="M7 0h6v96l-1.6 6v70L10 198l-1.4-26v-70L7 96z" fill="#8A8288"/>
+        <path d="M5 40h10v34H5z" fill="#1C181B" stroke="#8A8288"/>
+      </svg>
+      <span class="gota" aria-hidden="true"></span>
+      <div class="portada__logo"><img src="/brand/logo.svg" alt="Inked Touch" width="1969" height="1365"></div>
+      <p class="portada__frase">Tinta que muerde</p>
+      <a class="boton portada__boton" href="#cita">Agendar mi cita</a>
+      <span class="portada__baja" aria-hidden="true">Baje</span>
+    </section>
+
+    <!-- 2. EL TRAZO -->
+    <section id="trazo" class="trazo" data-capitulo data-humo="0.3,0.06" aria-labelledby="t-trazo">
+      <div class="trazo__escena">
+        <div class="trazo__lienzo">
+          <picture class="trazo__foto">
+            <source media="(orientation: landscape)" srcset="/img/h-espalda.webp">
+            <img class="trazo__piel" src="/img/piel.webp" alt="Piel sobre la que se dibuja el emblema de la calavera y la serpiente">
+          </picture>
+          <svg class="trazo__svg" aria-hidden="true"></svg>
+        </div>
+        <header class="capitulo"><span>01</span><h2 id="t-trazo">El trazo</h2></header>
+        <ol class="trazo__frases">
+          <li>Primero, la línea. Limpia o ninguna.</li>
+          <li>Después, la sombra. Aquí nada es demasiado oscuro.</li>
+          <li>Al final, suya. Para siempre es la idea.</li>
+        </ol>
+        <div class="trazo__avance" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 3. ESTILOS -->
+    <section id="estilos" class="estilos" data-capitulo data-humo="0.2,0" aria-labelledby="t-estilos">
+      <div class="estilos__escena">
+        <canvas role="img"></canvas>
+        <img class="estilos__respaldo" alt="">
+        <header class="capitulo"><span>02</span><h2 id="t-estilos">Estilos</h2></header>
+        <div class="estilos__texto" aria-live="polite">
+          <span class="estilos__num"></span>
+          <div class="estilos__corte"><h3></h3></div>
+          <p></p>
+          <div class="estilos__control">
+            <button class="flecha" data-dir="-1" aria-label="Estilo anterior">←</button>
+            <button class="flecha" data-dir="1" aria-label="Estilo siguiente">→</button>
+          </div>
+          <div class="estilos__lista" role="group" aria-label="Elegir estilo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRUEBE SU TATUAJE -->
+    <section id="prueba" class="prueba" data-capitulo data-humo="0.22,0" aria-labelledby="t-prueba">
+      <header class="cabeza capitulo"><span>03</span>
+        <h2 id="t-prueba">Pruebe su tatuaje</h2>
+        <p class="ayuda ayuda--raton">Elija un diseño y arrástrelo sobre el brazo.</p>
+        <p class="ayuda ayuda--tacto">Toque un diseño, toque la zona y ajuste con los controles.</p>
+      </header>
+      <div class="prueba__cuerpo">
+        <div class="prueba__brazo">
+          <img class="prueba__foto" data-img="brazo" alt="Antebrazo sin tatuar, con la palma hacia el frente" draggable="false">
+          <div class="prueba__capa">
+            <div class="diseno" tabindex="0" role="img"><img alt="" draggable="false"></div>
+          </div>
+        </div>
+        <div class="prueba__panel">
+          <fieldset><legend>Diseño</legend><div class="prueba__disenos"></div></fieldset>
+          <fieldset><legend>Zona</legend><div class="prueba__zonas"></div></fieldset>
+          <label class="rango">Tamaño <output id="o-tam"></output><input id="r-tam" type="range" min="12" max="44" value="25"></label>
+          <label class="rango">Giro <output id="o-giro"></output><input id="r-giro" type="range" min="-180" max="180" value="0"></label>
+          <button class="boton" id="quiero">Quiero este tatuaje</button>
+          <p class="nota">Vista orientativa. El diseño final se ajusta a su piel en el estudio.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cinta" aria-hidden="true"><p>Tinta que muerde <img src="/brand/simbolo.svg" alt=""> Tinta que muerde <img src="/brand/simbolo.svg" alt=""> Tinta que muerde <img src="/brand/simbolo.svg" alt=""></p></div>
+
+    <!-- 5. GALERÍA -->
+    <section id="galeria" class="galeria" data-capitulo data-humo="0.2,0" aria-labelledby="t-galeria">
+      <div class="galeria__escena">
+        <header class="capitulo"><span>04</span><h2 id="t-galeria">Galería</h2>
+          <p>Piezas conceptuales. Imágenes generadas con IA para esta demostración; no son trabajos de clientes.</p>
+        </header>
+        <div class="galeria__rejilla"></div>
+      </div>
+    </section>
+
+    <!-- 6. EL ESTUDIO -->
+    <section id="estudio" class="estudio" data-capitulo data-humo="0.25,0.04" aria-labelledby="t-estudio">
+      <div class="estudio__entrada">
+        <header class="cabeza capitulo"><span>05</span><h2 id="t-estudio">El estudio</h2></header>
+        <p class="estudio__promesa">Un dibujo hecho para usted, un espacio impecable y un artista que le explica cada paso.</p>
+      </div>
+      <div class="pasos">
+        <svg class="pasos__linea pasos__linea--h" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M0 20C90 2 170 38 260 20S420 4 510 22 690 36 760 20 920 8 1000 20"/>
+        </svg>
+        <svg class="pasos__linea pasos__linea--v" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M20 0C38 90 2 170 20 260S36 420 18 510 4 690 22 760 30 920 20 1000"/>
+        </svg>
+        <ol>
+          <li>
+            <span class="paso__num">1</span>
+            <img src="/brand/ojo.svg" alt="" loading="lazy">
+            <h3>Idea</h3>
+            <p>Cuéntenos qué quiere llevar. Escuchamos antes de dibujar.</p>
+            <ul><li>La historia</li><li>La zona del cuerpo</li><li>El tamaño aproximado</li></ul>
+          </li>
+          <li>
+            <span class="paso__num">2</span>
+            <img src="/brand/polilla.svg" alt="" loading="lazy">
+            <h3>Diseño</h3>
+            <p>Dibujamos la pieza para usted y la corregimos juntos.</p>
+            <ul><li>Boceto original</li><li>Ajustes antes de tatuar</li><li>El anticipo se descuenta del total</li></ul>
+          </li>
+          <li>
+            <span class="paso__num">3</span>
+            <img src="/brand/daga.svg" alt="" loading="lazy">
+            <h3>Sesión</h3>
+            <p>Cada paso explicado, sin prisa.</p>
+            <ul><li>Material estéril</li><li>Espacio limpio</li><li>Tiempo para sus dudas</li></ul>
+          </li>
+          <li>
+            <span class="paso__num">4</span>
+            <img src="/brand/rosa.svg" alt="" loading="lazy">
+            <h3>Cuidados</h3>
+            <p>Lave con las manos limpias. Si algo le preocupa, escríbanos.</p>
+            <ul><li>Bálsamo de 30 ml</li><li>Parche protector</li><li>Indicaciones del artista</li></ul>
+          </li>
+        </ol>
+      </div>
+      <dl class="valores">
+        <div><dt>Filo</dt><dd>Una línea limpia o ninguna.</dd></div>
+        <div><dt>Cuidado</dt><dd>Material estéril y espacio limpio.</dd></div>
+        <div><dt>Entrega</dt><dd>La historia es suya. El estudio le pone el cuerpo.</dd></div>
+        <div><dt>Memoria</dt><dd>Lo que se va también merece un lugar en la piel.</dd></div>
+      </dl>
+    </section>
+
+    <!-- 7. CITA -->
+    <section id="cita" class="cita" data-capitulo data-humo="0.3,0" aria-labelledby="t-cita">
+      <div class="ficha">
+        <header class="ficha__cabeza">
+          <span class="ficha__num">06</span>
+          <h2 id="t-cita">Agende su cita</h2>
+          <p>Ficha de demostración. Sus datos no se envían ni se guardan.</p>
+        </header>
+        <dl class="ficha__resumen" aria-live="polite">
+          <div class="ficha__dibujo"><img id="f-img" alt="" hidden></div>
+          <div><dt>Diseño</dt><dd id="f-diseno">Por definir</dd></div>
+          <div><dt>Zona</dt><dd id="f-zona">Por definir</dd></div>
+          <div><dt>Tamaño</dt><dd id="f-tam">Por definir</dd></div>
+        </dl>
+        <form id="forma" autocomplete="off">
+          <label>Nombre<input name="nombre" required maxlength="80"></label>
+          <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" required maxlength="20" pattern="[0-9+\(\) \-]{8,20}" title="Use de 8 a 20 números"></label>
+          <label class="ancho">Su idea<textarea name="idea" rows="3" required maxlength="600"></textarea></label>
+          <label>Fecha preferida<input name="fecha" type="date" required></label>
+          <button class="boton" type="submit">Sellar ficha</button>
+        </form>
+        <div class="ficha__sello" aria-hidden="true"><img src="/brand/simbolo.svg" alt=""><span>Recibida</span></div>
+        <div class="ficha__listo" role="status" hidden>
+          <p><strong>Ficha sellada.</strong> Esto es una demostración: no se envió ni se guardó ningún dato.</p>
+          <button class="boton boton--linea" type="button" id="otra">Llenar otra ficha</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" data-humo="0.4,0.15">
+    <img src="/brand/logo.svg" alt="Inked Touch" width="1969" height="1365">
+    <p>Solo con cita</p>
+    <p>@inkedtouch.demo · 555 010 0148</p>
+    <p class="pie__nota">Marca ficticia. Sitio de demostración por Brilla Studio</p>
+  </footer>
+
+  <canvas class="humo humo--frente" aria-hidden="true"></canvas>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
