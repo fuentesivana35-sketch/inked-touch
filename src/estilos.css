@@ -36,6 +36,9 @@ main { overflow-x: clip; }
 .sin-webgl .humo { display: none; }
 .sin-webgl body { background: radial-gradient(120% 70% at 75% 15%, #5A0B1455, transparent 60%), radial-gradient(90% 60% at 10% 80%, #1C181B, transparent 70%), var(--tinta); background-attachment: fixed; }
 
+/* Antes del primer gesto, lo que está fuera de pantalla no se calcula */
+.aun > section:not(.portada), .aun > .cinta, .aun ~ .pie { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
+
 /* Barra */
 .barra { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem var(--margen); transition: background .5s; }
 .barra.bajada, .barra.abierta { background: linear-gradient(var(--tinta) 55%, #0C0A0Ccc 80%, transparent); }
@@ -66,6 +69,21 @@ main { overflow-x: clip; }
 @property --r { syntax: '<percentage>'; inherits: false; initial-value: 160%; }
 .portada__frase { font: 800 clamp(1.9rem, 6vw, 3rem)/1 var(--titulo); margin: 3.25rem 0 1.5rem; }
 .portada__baja { position: absolute; bottom: 1.25rem; font-size: 1rem; color: var(--ceniza); }
+.aguja { transform: translateY(-101%); animation: aguja 1.1s ease both; }
+.gota { animation: gota .6s .15s cubic-bezier(.5, 0, .9, .5) both; }
+.portada__logo { animation: revela .8s .45s cubic-bezier(.45, 0, .55, 1) both; }
+.portada__frase { animation: asoma .5s .7s ease both; }
+.portada__boton, .portada__baja { animation: asoma .5s .85s ease both; }
+.portada.ya * { animation: none; }
+@keyframes aguja { 25%, 55% { transform: none; opacity: 1; } 100% { transform: translateY(-101%); opacity: 0; } }
+@keyframes gota {
+  0% { opacity: 1; transform: translateY(min(24svh, 180px)) scale(.2); }
+  30% { opacity: 1; transform: translateY(min(24svh, 180px)) scale(1); }
+  80% { opacity: 1; transform: translateY(40svh) scale(1, 1.5); }
+  100% { opacity: 0; transform: translateY(40svh) scale(5); }
+}
+@keyframes revela { from { --r: 0%; } to { --r: 130%; } }
+@keyframes asoma { from { opacity: 0; } }
 
 /* Capítulos: mismo número y título en el mismo lugar */
 .capitulo > span, .ficha__num { display: block; font: 800 1.5rem/1 var(--titulo); color: var(--sangre); letter-spacing: .1em; }
@@ -207,7 +225,7 @@ figcaption small { font-size: 1rem; color: #ADA5AB; }
 .pasos { position: relative; }
 .pasos ol, .pasos ul { list-style: none; }
 .pasos ol { display: grid; gap: 1.5rem; padding-left: 44px; position: relative; }
-.pasos ol > li { position: relative; background: var(--hueso); color: var(--tinta); padding: 1.5rem; display: flex; flex-direction: column; outline: 1px solid var(--tinta); outline-offset: -.6rem; transform: translateY(30px); opacity: .25; transition: opacity .8s, transform 1s var(--lento); }
+.pasos ol > li { position: relative; background: var(--hueso); color: var(--tinta); padding: 1.5rem; display: flex; flex-direction: column; outline: 1px solid var(--tinta); outline-offset: -.6rem; transform: translateY(30px); opacity: .8; transition: opacity .8s, transform 1s var(--lento); }
 .pasos ol > li.activo { transform: none; opacity: 1; }
 .paso__num { position: absolute; top: 1.1rem; left: 1.25rem; font: 800 2.5rem/1 var(--titulo); color: var(--sangre); }
 .pasos img { height: 130px; width: 100%; object-fit: contain; margin: 1.5rem 0 1rem; }
@@ -275,5 +293,6 @@ figcaption small { font-size: 1rem; color: #ADA5AB; }
 .pendiente::after { content: attr(data-pendiente); position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; color: var(--hueso); }
 
 @media (prefers-reduced-motion: reduce) {
+  .aguja { display: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

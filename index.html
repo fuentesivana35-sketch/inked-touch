@@ -6,7 +6,6 @@
   <title>Inked Touch · Tinta que muerde</title>
   <meta name="description" content="Inked Touch, estudio de tatuaje oscuro. Marca ficticia: sitio de demostración por Brilla Studio.">
   <meta name="theme-color" content="#0C0A0C">
-  <meta name="robots" content="noindex">
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -28,7 +27,7 @@
     </nav>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" class="aun">
     <!-- 1. PORTADA -->
     <section id="portada" class="portada" data-humo="0.75,0.3">
       <h1 class="solo-lector">Inked Touch, estudio de tatuaje</h1>
@@ -37,7 +36,7 @@
         <path d="M5 40h10v34H5z" fill="#1C181B" stroke="#8A8288"/>
       </svg>
       <span class="gota" aria-hidden="true"></span>
-      <div class="portada__logo"><img src="/brand/logo.svg" alt="Inked Touch" width="1969" height="1365"></div>
+      <div class="portada__logo"><img src="/brand/logo.svg" alt="Inked Touch" width="1969" height="1365" fetchpriority="high"></div>
       <p class="portada__frase">Tinta que muerde</p>
       <a class="boton portada__boton" href="#cita">Agendar mi cita</a>
       <span class="portada__baja" aria-hidden="true">Baje</span>
@@ -49,7 +48,7 @@
         <div class="trazo__lienzo">
           <picture class="trazo__foto">
             <source media="(orientation: landscape)" srcset="/img/h-espalda.webp">
-            <img class="trazo__piel" src="/img/piel.webp" alt="Piel sobre la que se dibuja el emblema de la calavera y la serpiente">
+            <img class="trazo__piel" src="/img/piel.webp" loading="lazy" width="1000" height="1333" alt="Piel sobre la que se dibuja el emblema de la calavera y la serpiente">
           </picture>
           <svg class="trazo__svg" aria-hidden="true"></svg>
         </div>
@@ -66,13 +65,13 @@
     <!-- 3. ESTILOS -->
     <section id="estilos" class="estilos" data-capitulo data-humo="0.2,0" aria-labelledby="t-estilos">
       <div class="estilos__escena">
-        <canvas role="img"></canvas>
-        <img class="estilos__respaldo" alt="">
+        <canvas role="img" aria-label="Tatuaje fine line de una polilla con luna en un antebrazo"></canvas>
+        <img class="estilos__respaldo" alt="" loading="lazy">
         <header class="capitulo"><span>02</span><h2 id="t-estilos">Estilos</h2></header>
         <div class="estilos__texto" aria-live="polite">
           <span class="estilos__num"></span>
-          <div class="estilos__corte"><h3></h3></div>
-          <p></p>
+          <div class="estilos__corte"><h3>Fine line</h3></div>
+          <p>Línea delgada y paciente. Piezas íntimas que se leen de cerca.</p>
           <div class="estilos__control">
             <button class="flecha" data-dir="-1" aria-label="Estilo anterior">←</button>
             <button class="flecha" data-dir="1" aria-label="Estilo siguiente">→</button>
@@ -91,9 +90,9 @@
       </header>
       <div class="prueba__cuerpo">
         <div class="prueba__brazo">
-          <img class="prueba__foto" data-img="brazo" alt="Antebrazo sin tatuar, con la palma hacia el frente" draggable="false">
+          <img class="prueba__foto" data-img="brazo" loading="lazy" width="1000" height="1333" alt="Antebrazo sin tatuar, con la palma hacia el frente" draggable="false">
           <div class="prueba__capa">
-            <div class="diseno" tabindex="0" role="img"><img alt="" draggable="false"></div>
+            <div class="diseno" tabindex="0" role="img" aria-label="Diseño elegido sobre el brazo"><img alt="" draggable="false"></div>
           </div>
         </div>
         <div class="prueba__panel">
@@ -107,7 +106,7 @@
       </div>
     </section>
 
-    <div class="cinta" aria-hidden="true"><p>Tinta que muerde <img src="/brand/simbolo.svg" alt=""> Tinta que muerde <img src="/brand/simbolo.svg" alt=""> Tinta que muerde <img src="/brand/simbolo.svg" alt=""></p></div>
+    <div class="cinta" aria-hidden="true"><p>Tinta que muerde <img src="/brand/simbolo.svg" alt="" width="398" height="565" loading="lazy"> Tinta que muerde <img src="/brand/simbolo.svg" alt="" width="398" height="565" loading="lazy"> Tinta que muerde <img src="/brand/simbolo.svg" alt="" width="398" height="565" loading="lazy"></p></div>
 
     <!-- 5. GALERÍA -->
     <section id="galeria" class="galeria" data-capitulo data-humo="0.2,0" aria-labelledby="t-galeria">
@@ -192,7 +191,7 @@
           <label>Fecha preferida<input name="fecha" type="date" required></label>
           <button class="boton" type="submit">Sellar ficha</button>
         </form>
-        <div class="ficha__sello" aria-hidden="true"><img src="/brand/simbolo.svg" alt=""><span>Recibida</span></div>
+        <div class="ficha__sello" aria-hidden="true"><img src="/brand/simbolo.svg" alt="" loading="lazy"><span>Recibida</span></div>
         <div class="ficha__listo" role="status" hidden>
           <p><strong>Ficha sellada.</strong> Esto es una demostración: no se envió ni se guardó ningún dato.</p>
           <button class="boton boton--linea" type="button" id="otra">Llenar otra ficha</button>
@@ -202,7 +201,7 @@
   </main>
 
   <footer class="pie" data-humo="0.4,0.15">
-    <img src="/brand/logo.svg" alt="Inked Touch" width="1969" height="1365">
+    <img src="/brand/logo.svg" alt="Inked Touch" width="1969" height="1365" loading="lazy">
     <p>Solo con cita</p>
     <p>@inkedtouch.demo · 555 010 0148</p>
     <p class="pie__nota">Marca ficticia. Sitio de demostración por Brilla Studio</p>

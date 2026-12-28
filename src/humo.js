@@ -97,7 +97,7 @@ class Capa {
   constructor(canvas, frente) {
     this.canvas = canvas;
     this.frente = frente;
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
     if (!gl) throw new Error('sin webgl');
     this.gl = gl;
     const sh = (tipo, src) => {

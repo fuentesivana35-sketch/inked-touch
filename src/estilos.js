@@ -50,7 +50,7 @@ void main(){
 }`;
 
 function crearGL(lienzo) {
-  const gl = lienzo.getContext('webgl', { antialias: false });
+  const gl = lienzo.getContext('webgl', { antialias: false, failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
   const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram();
